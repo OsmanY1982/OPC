@@ -1,6 +1,6 @@
 # `modules/intelligence/ai_chat_window.py`
 
-> 路径：`modules/intelligence/ai_chat_window.py` | 行数：1406
+> 路径：`modules/intelligence/ai_chat_window.py` | 行数：1436
 
 
 ---
@@ -849,6 +849,36 @@ class AIChatWindow(QWidget):
                         models.append(lm)
             except Exception:
                 import traceback; traceback.print_exc()
+
+        # 4. 最终兜底：本地服务直接调 API 拉取完整模型列表
+        if not models:
+            try:
+                config = _load_iqra_config()
+                key = "local_providers" if pid in {s["id"] for s in LOCAL_SERVICES} else "cloud_providers"
+                prov_cfg = config.get(key, {}).get(pid, {})
+
+                # 本地服务：调 Ollama API 获取全部已安装模型
+                base_url = prov_cfg.get("base_url", "")
+                if base_url and pid in {s["id"] for s in LOCAL_SERVICES}:
+                    import urllib.request, json
+                    api_url = base_url.rstrip("/v1").rstrip("/") + "/api/tags"
+                    try:
+                        with urllib.request.urlopen(api_url, timeout=3) as resp:
+                            data = json.loads(resp.read().decode())
+                            for m in data.get("models", []):
+                                name = m.get("name", "")
+                                if name:
+                                    models.append(name)
+                    except Exception:
+                        pass
+
+                # 最终兜底：从配置取单个模型名
+                if not models:
+                    saved_model = prov_cfg.get("model", "")
+                    if saved_model:
+                        models = [saved_model]
+            except Exception:
+                pass
 
         # 填充模型下拉
         self.cb_model.blockSignals(True)

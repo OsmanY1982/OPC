@@ -1,26 +1,32 @@
 # `iqra/core/cloud_sync.py`
 
-> 路径：`iqra/core/cloud_sync.py` | 行数：365
+> 路径：`iqra/core/cloud_sync.py` | 行数：486
 
 
 ---
 
 
 ```python
-import logging
-
-logger = logging.getLogger(__name__)
-
 """
 云端同步服务 v3 — 2026-05-23
 桌面端 Iqra ↔ Supabase 双向同步
 与移动端 cloud_sync_service.dart 共享同一个 Supabase 项目
 """
 import json
+import logging
 import sqlite3
 from typing import Dict, List, Optional, Any
 from datetime import datetime
-from .supabase_client import get_service_client
+
+logger = logging.getLogger(__name__)
+try:
+    from .supabase_client import get_service_client
+except ImportError:
+    try:
+        from iqra.core import get_service_client as _get_service_client
+        get_service_client = _get_service_client
+    except ImportError:
+        get_service_client = lambda: None
 
 # 列名映射：{本地SQLite表名: {本地字段: Supabase字段}}
 COLUMN_MAPPINGS = {
@@ -144,6 +150,121 @@ COLUMN_MAPPINGS = {
         'used_at': 'used_at',
         'expires_at': 'expires_at',
     },
+    'activation_records': {
+        'code': 'code',
+        'user_id': 'user_id',
+        'machine_id': 'machine_id',
+        'status': 'status',
+        'created_at': 'created_at',
+        'activated_at': 'activated_at',
+    },
+    'activation_logs': {
+        'code': 'code',
+        'user_id': 'user_id',
+        'action': 'action',
+        'description': 'description',
+        'created_at': 'created_at',
+    },
+    'admins': {
+        'username': 'username',
+        'password': 'password',
+        'role': 'role',
+        'created_at': 'created_at',
+    },
+    'audit_logs': {
+        'user_id': 'user_id',
+        'action': 'action',
+        'target': 'target',
+        'description': 'description',
+        'created_at': 'created_at',
+    },
+    'members': {
+        'name': 'name',
+        'phone': 'phone',
+        'email': 'email',
+        'level': 'level',
+        'points': 'points',
+        'rights': 'rights',
+        'vip_expire': 'vip_expire',
+        'status': 'status',
+        'created_at': 'created_at',
+    },
+    'operation_logs': {
+        'user_id': 'user_id',
+        'action': 'action',
+        'module': 'module',
+        'description': 'description',
+        'created_at': 'created_at',
+    },
+    'orders_backup': {
+        'order_no': 'order_no',
+        'customer_name': 'customer_name',
+        'product_name': 'product_name',
+        'quantity': 'quantity',
+        'unit_price': 'unit_price',
+        'total_amount': 'total_amount',
+        'status': 'status',
+        'note': 'note',
+        'created_at': 'created_at',
+    },
+    'personnel': {
+        'name': 'name',
+        'phone': 'phone',
+        'email': 'email',
+        'department': 'department',
+        'position': 'position',
+        'status': 'status',
+        'created_at': 'created_at',
+    },
+    'schedules': {
+        'name': 'name',
+        'cron': 'cron',
+        'task': 'task',
+        'status': 'status',
+        'last_run': 'last_run',
+        'created_at': 'created_at',
+    },
+    'sessions': {
+        'user_id': 'user_id',
+        'token': 'token',
+        'ip': 'ip',
+        'expires_at': 'expires_at',
+        'created_at': 'created_at',
+    },
+    'sync_logs': {
+        'table_name': 'table_name',
+        'action': 'action',
+        'record_count': 'record_count',
+        'status': 'status',
+        'error': 'error',
+        'created_at': 'created_at',
+    },
+    'system_logs': {
+        'level': 'level',
+        'module': 'module',
+        'message': 'message',
+        'created_at': 'created_at',
+    },
+    'todos': {
+        'title': 'title',
+        'description': 'description',
+        'priority': 'priority',
+        'status': 'status',
+        'due_date': 'due_date',
+        'created_at': 'created_at',
+    },
+    'app_config': {
+        'key': 'key',
+        'value': 'value',
+        'description': 'description',
+        'created_at': 'created_at',
+    },
+    'cache_data': {
+        'key': 'key',
+        'value': 'value',
+        'expires_at': 'expires_at',
+        'created_at': 'created_at',
+    },
 }
 
 # 冲突键配置（用于 upsert）
@@ -238,8 +359,8 @@ class CloudSyncService:
                         # 先删除再插入
                         try:
                             self.supabase.table(table).delete().neq('id', 0).execute()
-                        except:
-                            logger.exception("异常详情")
+                        except Exception:
+                            logger.warning("云端表 %s 清空失败，跳过", table)
                         
                         if dict_rows:
                             try:

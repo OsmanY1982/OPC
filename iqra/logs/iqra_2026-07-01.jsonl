@@ -1,0 +1,2 @@
+{"timestamp": "2026-07-01T20:17:43.432499", "level": "WARNING", "logger": "iqra.core.chat_engine", "message": "LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪", "module": "chat_engine", "function": "_llm_summarize_context", "line": 218}
+{"timestamp": "2026-07-01T20:17:43.433766", "level": "INFO", "logger": "iqra", "message": "Iqra 日志系统已启动 (level=INFO, json=False)", "module": "iqra_logging", "function": "install", "line": 246}

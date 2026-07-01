@@ -1,6 +1,6 @@
 # `modules/auth/model_setup_window.py`
 
-> 路径：`modules/auth/model_setup_window.py` | 行数：802
+> 路径：`modules/auth/model_setup_window.py` | 行数：853
 
 
 ---
@@ -217,6 +217,45 @@ BTN_SECONDARY = """
 # ModelSetupWindow — 模型配置窗口
 # ═══════════════════════════════════════════
 
+class _ModelRefreshWorker(QObject):
+    """在后台 QThread 中执行同步 HTTP 请求，避免阻塞事件循环"""
+    finished = pyqtSignal(list)
+    error = pyqtSignal(str)
+
+    def __init__(self, url: str, sid: str):
+        super().__init__()
+        self.url = url
+        self.sid = sid
+
+    def run(self):
+        try:
+            import urllib.request
+            import urllib.parse
+            local_models = []
+
+            if "11434" in self.url or self.sid == "ollama":
+                parsed = urllib.parse.urlparse(self.url)
+                origin = f"{parsed.scheme}://{parsed.hostname}:{parsed.port or 11434}"
+                endpoint = urllib.parse.urljoin(origin + "/", "api/tags")
+                resp = urllib.request.urlopen(endpoint, timeout=5)
+                data = json.loads(resp.read())
+                for m in data.get("models", []):
+                    if "name" in m:
+                        size = m.get("size", 0)
+                        size_str = f" ({size / 1024 / 1024 / 1024:.1f}GB)" if size else ""
+                        local_models.append({"model": m["name"], "size": size, "display": f"{m['name']}{size_str}"})
+            else:
+                endpoint = urllib.parse.urljoin(self.url.rstrip("/") + "/", "models")
+                resp = urllib.request.urlopen(endpoint, timeout=5)
+                data = json.loads(resp.read())
+                for m in data.get("data", []):
+                    local_models.append({"model": m["id"], "size": 0, "display": m["id"]})
+
+            self.finished.emit(local_models)
+        except Exception as e:
+            self.error.emit(str(e))
+
+
 class ModelSetupWindow(QMainWindow):
     """登录后、主控面板前的模型配置窗口"""
 
@@ -228,6 +267,8 @@ class ModelSetupWindow(QMainWindow):
         self._username = username
         self._role = role
         self._membership_info = membership_info or {}
+        self._refresh_thread = None
+        self._refresh_worker = None
 
         self.setWindowTitle("一人公司 — 引擎配置")
         self.setMinimumSize(820, 620)
@@ -546,7 +587,7 @@ class ModelSetupWindow(QMainWindow):
 
         v.addStretch()
 
-        self._on_local_service_changed()
+        QTimer.singleShot(0, self._on_local_service_changed)
 
         # 预填已有本地配置
         local = self._existing.get("local_providers", {})
@@ -584,46 +625,52 @@ class ModelSetupWindow(QMainWindow):
                 self._local_model.addItem(m, m)
 
     def _refresh_local_models(self):
-        """通过 AgentBridge.list_all_models() + 直接扫描当前服务获取模型列表"""
-        from modules.intelligence.agent_bridge import AgentBridge
-
+        """后台线程扫描本地模型，不阻塞事件循环"""
         self._local_model.clear()
         self._refresh_btn.setEnabled(False)
         self._refresh_btn.setText("扫描中...")
 
-        local_models = []
-
-        # 优先直连当前选中的本地服务扫描（不依赖已保存的配置）
         sid = self._local_service.currentData()
         url = self._local_url.text().strip()
-        if url and "localhost" in url:
-            try:
-                import urllib.request
-                import urllib.parse
 
-                if "11434" in url or sid == "ollama":
-                    # Ollama 的 /api/tags 在根路径，不在 base_url 的 /v1 下
-                    parsed = urllib.parse.urlparse(url)
-                    origin = f"{parsed.scheme}://{parsed.hostname}:{parsed.port or 11434}"
-                    endpoint = urllib.parse.urljoin(origin + "/", "api/tags")
-                    resp = urllib.request.urlopen(endpoint, timeout=5)
-                    data = json.loads(resp.read())
-                    for m in data.get("models", []):
-                        if "name" in m:
-                            size = m.get("size", 0)
-                            size_str = f" ({size / 1024 / 1024 / 1024:.1f}GB)" if size else ""
-                            local_models.append({"model": m["name"], "size": size, "display": f"{m['name']}{size_str}"})
-                else:
-                    endpoint = urllib.parse.urljoin(url.rstrip("/") + "/", "models")
-                    resp = urllib.request.urlopen(endpoint, timeout=5)
-                    data = json.loads(resp.read())
-                    for m in data.get("data", []):
-                        local_models.append({"model": m["id"], "size": 0, "display": m["id"]})
-            except Exception as e:
-                print(f"[ModelSetup] 直接扫描 {url} 失败: {e}")
+        if not url or "localhost" not in url:
+            self._load_local_models_fallback()
+            return
 
-        # 补充从已保存配置中读取的模型
-        if not local_models:
+        if self._refresh_thread is not None and self._refresh_thread.isRunning():
+            self._refresh_thread.quit()
+            self._refresh_thread.wait(100)
+
+        self._refresh_thread = QThread()
+        self._refresh_worker = _ModelRefreshWorker(url, sid)
+        self._refresh_worker.moveToThread(self._refresh_thread)
+        self._refresh_thread.started.connect(self._refresh_worker.run)
+        self._refresh_worker.finished.connect(self._on_remote_models_success)
+        self._refresh_worker.error.connect(self._on_remote_models_error)
+        self._refresh_worker.finished.connect(self._refresh_thread.quit)
+        self._refresh_worker.finished.connect(self._refresh_worker.deleteLater)
+        self._refresh_thread.finished.connect(self._refresh_thread.deleteLater)
+        self._refresh_thread.start()
+
+    def _on_remote_models_success(self, local_models: list):
+        if local_models:
+            self._populate_local_model_list(local_models)
+        else:
+            self._load_local_models_fallback()
+
+    def _on_remote_models_error(self, err_msg: str):
+        print(f"[ModelSetup] 直接扫描失败: {err_msg}")
+        self._load_local_models_fallback()
+
+    def _load_local_models_fallback(self):
+        """从 AgentBridge 已保存配置读取本地模型（降级路径）"""
+        try:
+            from modules.intelligence.agent_bridge import AgentBridge
+        except ImportError:
+            AgentBridge = None
+
+        local_models = []
+        if AgentBridge is not None:
             try:
                 all_models = AgentBridge.list_all_models()
                 for m in all_models:
@@ -636,6 +683,10 @@ class ModelSetupWindow(QMainWindow):
                 print(f"[ModelSetup] agent_bridge 获取模型列表失败: {e}")
                 traceback.print_exc()
 
+        self._populate_local_model_list(local_models)
+
+    def _populate_local_model_list(self, local_models: list):
+        """将模型列表填入下拉框并恢复按钮状态（必须在主线程调用）"""
         if not local_models:
             self._local_model.addItem("（暂无本地模型，请先配置或启动 Ollama）", "")
         else:

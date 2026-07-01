@@ -1,6 +1,6 @@
 # 一人公司 · 宇宙版 — 源码全书
-> 自动生成于 2026-06-30 00:55
-> 共 850 个模块，每个 `.py` 文件独立为一个文档
+> 自动生成于 2026-07-01 20:20
+> 共 864 个模块，每个 `.py` 文件独立为一个文档
 
 ---
 
@@ -243,15 +243,23 @@
 │   │   │   ├── __init__.py
 │   │   │   └── hybrid_retriever.py
 │   │   ├── __init__.py
+│   │   ├── _agent_events.py
+│   │   ├── _agent_loop_compat_mixin.py
+│   │   ├── _agent_loop_exec_mixin.py
+│   │   ├── _agent_loop_meta_mixin.py
+│   │   ├── _agent_prompts.py
 │   │   ├── agent_delegate.py
 │   │   ├── agent_loop.py
+│   │   ├── auto_repair_executor.py
 │   │   ├── chat_engine.py
 │   │   ├── clarify_system.py
 │   │   ├── cloud_sync.py
 │   │   ├── code_executor.py
 │   │   ├── code_intel.py
+│   │   ├── code_self_healer.py
 │   │   ├── collaboration_client.py
 │   │   ├── config_validator.py
+│   │   ├── context_compressor.py
 │   │   ├── core_engine.py
 │   │   ├── enhanced_core.py
 │   │   ├── episodic_memory.py
@@ -262,20 +270,24 @@
 │   │   ├── memory_store.py
 │   │   ├── model_status.py
 │   │   ├── model_status_manager.py
+│   │   ├── module_dependency_graph.py
 │   │   ├── multi_model.py
 │   │   ├── multi_model_chat_engine.py
 │   │   ├── patch_engine.py
 │   │   ├── performance_monitor.py
 │   │   ├── proactive_engine.py
 │   │   ├── proactive_monitors.py
+│   │   ├── proactive_watcher.py
 │   │   ├── process_manager.py
 │   │   ├── provider_registry.py
 │   │   ├── rag_context.py
 │   │   ├── secure_storage.py
+│   │   ├── self_reflection_loop.py
 │   │   ├── semantic_search.py
 │   │   ├── session_search.py
 │   │   ├── skill_loader.py
 │   │   ├── skill_system.py
+│   │   ├── smart_context_selector.py
 │   │   ├── smart_memory.py
 │   │   ├── smart_memory_adapter.py
 │   │   ├── supabase_client.py
@@ -287,7 +299,9 @@
 │   │   ├── todo_system.py
 │   │   ├── token_optimizer.py
 │   │   ├── token_saver.py
+│   │   ├── tool_orchestrator.py
 │   │   ├── tool_registry.py
+│   │   ├── unified_pipeline.py
 │   │   ├── verification_hook.py
 │   │   ├── web_search.py
 │   │   └── workspace_indexer.py
@@ -1477,8 +1491,14 @@
 - [`iqra/agent/usage_pricing.py`](./iqra/agent/usage_pricing.py.md)
 - [`iqra/conftest.py`](./iqra/conftest.py.md)
 - [`iqra/core/__init__.py`](./iqra/core/__init__.py.md)
+- [`iqra/core/_agent_events.py`](./iqra/core/_agent_events.py.md)
+- [`iqra/core/_agent_loop_compat_mixin.py`](./iqra/core/_agent_loop_compat_mixin.py.md)
+- [`iqra/core/_agent_loop_exec_mixin.py`](./iqra/core/_agent_loop_exec_mixin.py.md)
+- [`iqra/core/_agent_loop_meta_mixin.py`](./iqra/core/_agent_loop_meta_mixin.py.md)
+- [`iqra/core/_agent_prompts.py`](./iqra/core/_agent_prompts.py.md)
 - [`iqra/core/agent_delegate.py`](./iqra/core/agent_delegate.py.md)
 - [`iqra/core/agent_loop.py`](./iqra/core/agent_loop.py.md)
+- [`iqra/core/auto_repair_executor.py`](./iqra/core/auto_repair_executor.py.md)
 - [`iqra/core/chat_engine.py`](./iqra/core/chat_engine.py.md)
 - [`iqra/core/clarify_system.py`](./iqra/core/clarify_system.py.md)
 - [`iqra/core/cloud_sync.py`](./iqra/core/cloud_sync.py.md)
@@ -1487,8 +1507,10 @@
 - [`iqra/core/code_graph/ast_parser.py`](./iqra/core/code_graph/ast_parser.py.md)
 - [`iqra/core/code_graph/graph_store.py`](./iqra/core/code_graph/graph_store.py.md)
 - [`iqra/core/code_intel.py`](./iqra/core/code_intel.py.md)
+- [`iqra/core/code_self_healer.py`](./iqra/core/code_self_healer.py.md)
 - [`iqra/core/collaboration_client.py`](./iqra/core/collaboration_client.py.md)
 - [`iqra/core/config_validator.py`](./iqra/core/config_validator.py.md)
+- [`iqra/core/context_compressor.py`](./iqra/core/context_compressor.py.md)
 - [`iqra/core/core_engine.py`](./iqra/core/core_engine.py.md)
 - [`iqra/core/enhanced_core.py`](./iqra/core/enhanced_core.py.md)
 - [`iqra/core/episodic_memory.py`](./iqra/core/episodic_memory.py.md)
@@ -1510,6 +1532,7 @@
 - [`iqra/core/memory_store.py`](./iqra/core/memory_store.py.md)
 - [`iqra/core/model_status.py`](./iqra/core/model_status.py.md)
 - [`iqra/core/model_status_manager.py`](./iqra/core/model_status_manager.py.md)
+- [`iqra/core/module_dependency_graph.py`](./iqra/core/module_dependency_graph.py.md)
 - [`iqra/core/multi_channel/__init__.py`](./iqra/core/multi_channel/__init__.py.md)
 - [`iqra/core/multi_channel/content_optimizer.py`](./iqra/core/multi_channel/content_optimizer.py.md)
 - [`iqra/core/multi_channel/draft_manager.py`](./iqra/core/multi_channel/draft_manager.py.md)
@@ -1532,16 +1555,19 @@
 - [`iqra/core/performance_monitor.py`](./iqra/core/performance_monitor.py.md)
 - [`iqra/core/proactive_engine.py`](./iqra/core/proactive_engine.py.md)
 - [`iqra/core/proactive_monitors.py`](./iqra/core/proactive_monitors.py.md)
+- [`iqra/core/proactive_watcher.py`](./iqra/core/proactive_watcher.py.md)
 - [`iqra/core/process_manager.py`](./iqra/core/process_manager.py.md)
 - [`iqra/core/provider_registry.py`](./iqra/core/provider_registry.py.md)
 - [`iqra/core/rag_context.py`](./iqra/core/rag_context.py.md)
 - [`iqra/core/secure_storage.py`](./iqra/core/secure_storage.py.md)
+- [`iqra/core/self_reflection_loop.py`](./iqra/core/self_reflection_loop.py.md)
 - [`iqra/core/semantic_search/__init__.py`](./iqra/core/semantic_search/__init__.py.md)
 - [`iqra/core/semantic_search/hybrid_retriever.py`](./iqra/core/semantic_search/hybrid_retriever.py.md)
 - [`iqra/core/semantic_search.py`](./iqra/core/semantic_search.py.md)
 - [`iqra/core/session_search.py`](./iqra/core/session_search.py.md)
 - [`iqra/core/skill_loader.py`](./iqra/core/skill_loader.py.md)
 - [`iqra/core/skill_system.py`](./iqra/core/skill_system.py.md)
+- [`iqra/core/smart_context_selector.py`](./iqra/core/smart_context_selector.py.md)
 - [`iqra/core/smart_memory.py`](./iqra/core/smart_memory.py.md)
 - [`iqra/core/smart_memory_adapter.py`](./iqra/core/smart_memory_adapter.py.md)
 - [`iqra/core/supabase_client.py`](./iqra/core/supabase_client.py.md)
@@ -1553,7 +1579,9 @@
 - [`iqra/core/todo_system.py`](./iqra/core/todo_system.py.md)
 - [`iqra/core/token_optimizer.py`](./iqra/core/token_optimizer.py.md)
 - [`iqra/core/token_saver.py`](./iqra/core/token_saver.py.md)
+- [`iqra/core/tool_orchestrator.py`](./iqra/core/tool_orchestrator.py.md)
 - [`iqra/core/tool_registry.py`](./iqra/core/tool_registry.py.md)
+- [`iqra/core/unified_pipeline.py`](./iqra/core/unified_pipeline.py.md)
 - [`iqra/core/verification_hook.py`](./iqra/core/verification_hook.py.md)
 - [`iqra/core/web_search.py`](./iqra/core/web_search.py.md)
 - [`iqra/core/workspace_indexer.py`](./iqra/core/workspace_indexer.py.md)
