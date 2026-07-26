@@ -1,2 +1,0 @@
-2026-07-01 20:17:43 [WARNING] iqra.core.chat_engine: LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪
-2026-07-01 20:17:43 [INFO] iqra: Iqra 日志系统已启动 (level=INFO, json=False)

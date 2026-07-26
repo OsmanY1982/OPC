@@ -445,3 +445,585 @@ Traceback (most recent call last):
     self._token_stats = TokenStats()
                         ^^^^^^^^^^^^
 TypeError: TokenStats.__init__() missing 4 required positional arguments: 'mode', 'original_tokens', 'optimized_tokens', and 'savings_percent'
+2026-07-26 14:08:30,012 [MainThread] 未捕获异常:
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/main.py", line 60, in <module>
+    from modules.auth.login_window import LoginWindow
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/modules/auth/login_window.py", line 25, in <module>
+    from modules.auth.auth_service import AuthService, MEMBERSHIP_LABELS
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/modules/auth/auth_service.py", line 18, in <module>
+    import bcrypt
+ModuleNotFoundError: No module named 'bcrypt'
+
+2026-07-26 14:09:03,261 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: customer_id
+2026-07-26 14:09:03,262 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: updated_at
+2026-07-26 14:09:03,263 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: password
+2026-07-26 14:09:03,263 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:09:03,263 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: role
+2026-07-26 14:09:03,263 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: price
+2026-07-26 14:09:03,263 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: cost
+2026-07-26 14:09:03,263 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: description
+2026-07-26 14:09:03,264 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: unit
+2026-07-26 14:09:03,264 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 337, in init_all_dbs
+    c.execute(f"ALTER TABLE staff ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: department
+2026-07-26 14:09:03,265 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: frozen_amount
+2026-07-26 14:09:03,265 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_income
+2026-07-26 14:09:03,265 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 407, in init_all_dbs
+    c.execute("ALTER TABLE wallet_transactions ADD COLUMN related_id TEXT DEFAULT ''")
+sqlite3.OperationalError: duplicate column name: related_id
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_commission
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: from_user_id
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: parent_id
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: username
+2026-07-26 14:09:03,266 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_contribution
+2026-07-26 14:09:15,247 [Thread-1 (_resolve)] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/cloud_pull.py", line 44, in _resolve
+    socket.getaddrinfo(hostname, None)
+  File "/Users/opc/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10203/runtime/python311/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+2026-07-26 14:09:45,201 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/core_engine.py", line 22, in <module>
+    from ._config_helpers import _get_default_model, _get_active_provider_config
+ImportError: attempted relative import with no known parent package
+2026-07-26 14:09:45,202 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'skill_router'
+2026-07-26 14:09:45,202 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'enhanced_memory'
+2026-07-26 14:09:45,202 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'task_planner'
+2026-07-26 14:09:45,212 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/supabase_client.py", line 6, in <module>
+    from supabase import create_client, Client
+ModuleNotFoundError: No module named 'supabase'
+2026-07-26 14:09:45,244 [MainThread] LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪
+2026-07-26 14:09:45,245 [MainThread] Iqra 日志系统已启动 (level=INFO, json=False)
+2026-07-26 14:09:45,250 [MainThread] 已清理 64 个过期日志文件 (>14天)
+2026-07-26 14:09:45,250 [MainThread] 日志清理完成: 已删除 64 个过期文件
+2026-07-26 14:09:45,250 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/modules/intelligence/agent_bridge.py", line 479, in _init_engine_modules
+    self._token_stats = TokenStats()
+                        ^^^^^^^^^^^^
+TypeError: TokenStats.__init__() missing 4 required positional arguments: 'mode', 'original_tokens', 'optimized_tokens', and 'savings_percent'
+2026-07-26 14:11:29,411 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: customer_id
+2026-07-26 14:11:29,411 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: updated_at
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: password
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: role
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: price
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: cost
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: description
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: unit
+2026-07-26 14:11:29,412 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 337, in init_all_dbs
+    c.execute(f"ALTER TABLE staff ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: department
+2026-07-26 14:11:29,413 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: frozen_amount
+2026-07-26 14:11:29,413 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_income
+2026-07-26 14:11:29,413 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 407, in init_all_dbs
+    c.execute("ALTER TABLE wallet_transactions ADD COLUMN related_id TEXT DEFAULT ''")
+sqlite3.OperationalError: duplicate column name: related_id
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_commission
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: from_user_id
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: parent_id
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: username
+2026-07-26 14:11:29,414 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_contribution
+2026-07-26 14:12:09,100 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: customer_id
+2026-07-26 14:12:09,101 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: updated_at
+2026-07-26 14:12:09,101 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: password
+2026-07-26 14:12:09,101 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:12:09,102 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: role
+2026-07-26 14:12:09,102 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: price
+2026-07-26 14:12:09,102 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: cost
+2026-07-26 14:12:09,102 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: description
+2026-07-26 14:12:09,102 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: unit
+2026-07-26 14:12:09,102 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 337, in init_all_dbs
+    c.execute(f"ALTER TABLE staff ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: department
+2026-07-26 14:12:09,103 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: frozen_amount
+2026-07-26 14:12:09,103 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_income
+2026-07-26 14:12:09,103 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 407, in init_all_dbs
+    c.execute("ALTER TABLE wallet_transactions ADD COLUMN related_id TEXT DEFAULT ''")
+sqlite3.OperationalError: duplicate column name: related_id
+2026-07-26 14:12:09,103 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:12:09,104 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_commission
+2026-07-26 14:12:09,104 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:12:09,104 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: from_user_id
+2026-07-26 14:12:09,104 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:12:09,104 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: parent_id
+2026-07-26 14:12:09,104 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: username
+2026-07-26 14:12:09,104 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_contribution
+2026-07-26 14:12:09,118 [Thread-1 (_resolve)] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/cloud_pull.py", line 44, in _resolve
+    socket.getaddrinfo(hostname, None)
+  File "/Users/opc/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10203/runtime/python311/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+2026-07-26 14:25:10,181 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: customer_id
+2026-07-26 14:25:10,181 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 204, in init_all_dbs
+    c.execute(f"ALTER TABLE orders ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: updated_at
+2026-07-26 14:25:10,182 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: password
+2026-07-26 14:25:10,183 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:25:10,183 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 266, in init_all_dbs
+    c.execute(f"ALTER TABLE users ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: role
+2026-07-26 14:25:10,183 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: price
+2026-07-26 14:25:10,183 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: cost
+2026-07-26 14:25:10,183 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: description
+2026-07-26 14:25:10,183 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 310, in init_all_dbs
+    c.execute(f"ALTER TABLE products ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: unit
+2026-07-26 14:25:10,184 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 337, in init_all_dbs
+    c.execute(f"ALTER TABLE staff ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: department
+2026-07-26 14:25:10,184 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: frozen_amount
+2026-07-26 14:25:10,184 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 384, in init_all_dbs
+    c.execute(f"ALTER TABLE wallet ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_income
+2026-07-26 14:25:10,184 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 407, in init_all_dbs
+    c.execute("ALTER TABLE wallet_transactions ADD COLUMN related_id TEXT DEFAULT ''")
+sqlite3.OperationalError: duplicate column name: related_id
+2026-07-26 14:25:10,185 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:25:10,185 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_commission
+2026-07-26 14:25:10,185 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:25:10,185 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: from_user_id
+2026-07-26 14:25:10,185 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: user_id
+2026-07-26 14:25:10,185 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: parent_id
+2026-07-26 14:25:10,185 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: username
+2026-07-26 14:25:10,186 [cloud_sync_startup] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/data.py", line 460, in init_all_dbs
+    c.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
+sqlite3.OperationalError: duplicate column name: total_contribution
+2026-07-26 14:25:10,197 [Thread-1 (_resolve)] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/core/cloud_pull.py", line 44, in _resolve
+    socket.getaddrinfo(hostname, None)
+  File "/Users/opc/Library/Application Support/com.tencent.mac.marvis/components/MarvisAgent/Versions/1.0.0.10203/runtime/python311/lib/python3.11/socket.py", line 962, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+2026-07-26 14:25:15,925 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/core_engine.py", line 22, in <module>
+    from ._config_helpers import _get_default_model, _get_active_provider_config
+ImportError: attempted relative import with no known parent package
+2026-07-26 14:25:15,925 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'skill_router'
+2026-07-26 14:25:15,926 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'enhanced_memory'
+2026-07-26 14:25:15,926 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'task_planner'
+2026-07-26 14:25:15,934 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/supabase_client.py", line 6, in <module>
+    from supabase import create_client, Client
+ModuleNotFoundError: No module named 'supabase'
+2026-07-26 14:25:16,056 [MainThread] LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪
+2026-07-26 14:25:16,058 [MainThread] Iqra 日志系统已启动 (level=INFO, json=False)
+2026-07-26 14:25:16,058 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/modules/intelligence/agent_bridge.py", line 479, in _init_engine_modules
+    self._token_stats = TokenStats()
+                        ^^^^^^^^^^^^
+TypeError: TokenStats.__init__() missing 4 required positional arguments: 'mode', 'original_tokens', 'optimized_tokens', and 'savings_percent'
+2026-07-26 14:26:53,393 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/core_engine.py", line 22, in <module>
+    from ._config_helpers import _get_default_model, _get_active_provider_config
+ImportError: attempted relative import with no known parent package
+2026-07-26 14:26:53,394 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'skill_router'
+2026-07-26 14:26:53,394 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'enhanced_memory'
+2026-07-26 14:26:53,394 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'task_planner'
+2026-07-26 14:26:53,397 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/__init__.py", line 27, in _safe_import
+    module = __import__(module_name, fromlist=names)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/iqra/core/supabase_client.py", line 6, in <module>
+    from supabase import create_client, Client
+ModuleNotFoundError: No module named 'supabase'
+2026-07-26 14:26:53,419 [MainThread] LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪
+2026-07-26 14:26:53,422 [MainThread] Iqra 日志系统已启动 (level=INFO, json=False)
+2026-07-26 14:26:53,423 [MainThread] 异常详情
+Traceback (most recent call last):
+  File "/Volumes/D盘工作区/一人公司宇宙版/one_company_cosmic/modules/intelligence/agent_bridge.py", line 479, in _init_engine_modules
+    self._token_stats = TokenStats()
+                        ^^^^^^^^^^^^
+TypeError: TokenStats.__init__() missing 4 required positional arguments: 'mode', 'original_tokens', 'optimized_tokens', and 'savings_percent'

@@ -1,0 +1,8 @@
+2026-07-26 14:09:45 [WARNING] iqra.core.chat_engine: LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪
+2026-07-26 14:09:45 [INFO] iqra: Iqra 日志系统已启动 (level=INFO, json=False)
+2026-07-26 14:09:45 [INFO] iqra: 已清理 64 个过期日志文件 (>14天)
+2026-07-26 14:09:45 [INFO] iqra: 日志清理完成: 已删除 64 个过期文件
+2026-07-26 14:25:16 [WARNING] iqra.core.chat_engine: LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪
+2026-07-26 14:25:16 [INFO] iqra: Iqra 日志系统已启动 (level=INFO, json=False)
+2026-07-26 14:26:53 [WARNING] iqra.core.chat_engine: LLM 摘要压缩失败: OpenAICompatibleBackend.chat() got an unexpected keyword argument 'max_tokens'，回退机械裁剪
+2026-07-26 14:26:53 [INFO] iqra: Iqra 日志系统已启动 (level=INFO, json=False)
